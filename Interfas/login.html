@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - RRHH</title>
+    <!-- Tus scripts originales -->
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="./js/login.js"></script>
+    <style>
+        /* === CSS Moderno - Login Sistema de Empleados === */
+        :root {
+            --primary: #1e3c72;
+            --primary-light: #2a5298;
+            --accent: #4facfe;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text: #000;
+            --text-light: rgba(0,0,0,0.65);
+            --input-border: rgba(0,0,0,0.1);
+            --focus-border: var(--accent);
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --transition: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+        }
+
+        .session {
+            display: flex;
+            flex-direction: row;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .left {
+            width: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .left::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            top: 30px;
+            left: 30px;
+        }
+
+        .left svg {
+            width: 100px;
+            height: auto;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+        }
+
+        .log-in {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 320px;
+        }
+
+        .log-in h4 {
+            font-size: 24px;
+            font-weight: 600;
+            color: rgba(0,0,0,0.5);
+            margin-bottom: 5px;
+        }
+
+        .log-in h4 span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .log-in p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Floating labels */
+        .floating-label {
+            position: relative;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .floating-label input {
+            font-size: 16px;
+            padding: 20px 0;
+            height: 56px;
+            border: none;
+            border-bottom: 1px solid var(--input-border);
+            background: transparent;
+            width: 100%;
+            outline: none;
+            transition: all var(--transition);
+            color: var(--text);
+        }
+
+        .floating-label input:focus {
+            border-bottom-color: var(--focus-border);
+            box-shadow: 0 2px 6px -6px rgba(79,172,254,0.6);
+        }
+
+        .floating-label label {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            pointer-events: none;
+            transition: all var(--transition);
+            color: rgba(0,0,0,0.5);
+            font-size: 14px;
+        }
+
+        .floating-label input:focus + label,
+        .floating-label input:not(:placeholder-shown) + label {
+            top: 8px;
+            font-size: 12px;
+            color: var(--accent);
+        }
+
+        /* Icono dentro del input (opcional, lo dejo como adorno) */
+        .floating-label .icon {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 24px;
+            width: 24px;
+            opacity: 0.3;
+            transition: all var(--transition);
+            display: none; /* Oculto para simplificar, si quieres los iconos los puedes activar */
+        }
+
+        button {
+            -webkit-appearance: none;
+            width: 100%;
+            border-radius: 24px;
+            padding: 14px;
+            margin-top: 20px;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            box-shadow: 0 4px 12px rgba(30,60,114,0.3);
+            transition: all var(--transition);
+            cursor: pointer;
+            outline: none;
+        }
+
+        button:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(30,60,114,0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .login-footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: rgba(0,0,0,0.4);
+            align-self: flex-end;
+        }
+
+        @media (max-width: 600px) {
+            .session {
+                flex-direction: column;
+            }
+            .left {
+                width: 100%;
+                height: 120px;
+            }
+            .log-in {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="session">
+        <!-- Panel izquierdo decorativo -->
+        <div class="left">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="white" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+                <path d="M12 6V12L16 14" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="2" fill="white"/>
+            </svg>
+        </div>
+        <!-- Formulario de login -->
+        <form class="log-in" autocomplete="off" onsubmit="event.preventDefault(); login();">
+            <h4>Taller de <span>Node.js</span></h4>
+            <p>Acceso exclusivo para administradores de empleados.</p>
+            
+            <div class="floating-label">
+                <input type="email" id="input-mail" placeholder=" " required>
+                <label for="input-mail">Correo electrónico</label>
+            </div>
+            
+            <div class="floating-label">
+                <input type="password" id="input-password" placeholder=" " required>
+                <label for="input-password">Contraseña</label>
+            </div>
+            
+            <button type="submit">Entrar</button>
+            <div class="login-footer">Solo usuarios autorizados</div>
+        </form>
+    </div>
+</body>
+</html>

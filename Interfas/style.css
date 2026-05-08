@@ -1,0 +1,261 @@
+/* === CSS Moderno - Login Sistema de Empleados === */
+/* Basado en diseño de dos paneles con floating labels e íconos */
+/* Requiere estructura HTML similar a la del ejemplo, con .session, .left, .log-in, .floating-label, .icon, etc. */
+
+:root {
+  --primary: #1e3c72;
+  --primary-light: #2a5298;
+  --accent: #4facfe;
+  --bg: #f0f2f5;
+  --card-bg: #ffffff;
+  --text: #000000;
+  --text-light: rgba(0,0,0,0.65);
+  --text-muted: rgba(0,0,0,0.4);
+  --input-border: rgba(0,0,0,0.1);
+  --focus-border: var(--accent);
+  --shadow: 0px 2px 6px -1px rgba(0,0,0,0.12);
+  --radius: 8px;
+  --transition: 0.3s ease;
+}
+
+* {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+
+/* Contenedor principal */
+.session {
+  display: flex;
+  flex-direction: row;
+  width: auto;
+  height: auto;
+  margin: auto;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Panel izquierdo decorativo */
+.left {
+  width: 220px;
+  min-height: 100%;
+  position: relative;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top-left-radius: var(--radius);
+  border-bottom-left-radius: var(--radius);
+}
+
+.left svg {
+  height: 60px;
+  width: auto;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+/* Formulario */
+.log-in {
+  padding: 40px 30px;
+  background: #fefefe;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 320px;
+}
+
+.log-in h4 {
+  font-size: 24px;
+  font-weight: 600;
+  color: rgba(0,0,0,0.5);
+  margin-bottom: 20px;
+}
+
+.log-in h4 span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.log-in p {
+  line-height: 155%;
+  margin-bottom: 40px;
+  font-size: 14px;
+  color: var(--text-light);
+  font-weight: 400;
+  max-width: 200px;
+}
+
+/* Floating labels */
+.floating-label {
+  position: relative;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.floating-label label {
+  position: absolute;
+  top: calc(50% - 7px);
+  left: 0;
+  opacity: 0;
+  transition: all 0.3s ease;
+  padding-left: 44px;
+  font-size: 12.5px;
+  color: rgba(0,0,0,0.8);
+  font-weight: 400;
+  pointer-events: none;
+}
+
+.floating-label input {
+  font-size: 16px;
+  padding: 20px 0px;
+  height: 56px;
+  border: none;
+  border-bottom: solid 1px var(--input-border);
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.3s linear;
+  color: #000;
+  font-weight: 400;
+  -webkit-appearance: none;
+  outline: none;
+}
+
+.floating-label input:focus {
+  border-bottom-color: var(--focus-border);
+  box-shadow: 0 2px 6px -8px rgba(79, 172, 254, 0.45);
+}
+
+.floating-label input:not(:placeholder-shown) {
+  padding: 28px 0px 12px 0px;
+}
+
+.floating-label input:not(:placeholder-shown) + label {
+  transform: translateY(-10px);
+  opacity: 0.7;
+}
+
+/* Icono dentro del input */
+.floating-label .icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 56px;
+  width: 44px;
+  display: flex;
+}
+
+.floating-label .icon svg {
+  height: 30px;
+  width: 30px;
+  margin: auto;
+  opacity: 0.15;
+  transition: all 0.3s ease;
+}
+
+.floating-label .icon svg path {
+  transition: all 0.3s ease;
+}
+
+.floating-label input:valid:not(:placeholder-shown) + label + .icon svg {
+  opacity: 1;
+}
+
+.floating-label input:valid:not(:placeholder-shown) + label + .icon svg path {
+  fill: var(--accent);
+}
+
+/* Animación de error */
+@keyframes shake-shake {
+  0%   { transform: translateX(-3px); }
+  20%  { transform: translateX(3px); }
+  40%  { transform: translateX(-3px); }
+  60%  { transform: translateX(3px); }
+  80%  { transform: translateX(-3px); }
+  100% { transform: translateX(0px); }
+}
+
+.floating-label input:not(:valid):not(:focus) + label + .icon {
+  animation: shake-shake 0.3s;
+}
+
+/* Botón de inicio de sesión */
+button {
+  -webkit-appearance: none;
+  width: auto;
+  min-width: 100px;
+  border-radius: 24px;
+  text-align: center;
+  padding: 15px 40px;
+  margin-top: 5px;
+  background-color: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  box-shadow: 0px 2px 6px -1px rgba(0,0,0,0.13);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin-left: auto;
+  outline: none;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 6px -1px rgba(30, 60, 114, 0.65);
+}
+
+button:active {
+  transform: scale(0.99);
+}
+
+/* Enlace discreto */
+a.discrete {
+  color: var(--text-muted);
+  font-size: 14px;
+  border-bottom: solid 1px transparent;
+  padding-bottom: 4px;
+  margin-left: auto;
+  font-weight: 300;
+  transition: all 0.3s ease;
+  margin-top: 40px;
+  text-decoration: none;
+}
+
+a.discrete:hover {
+  border-bottom-color: rgba(0,0,0,0.2);
+  color: rgba(0,0,0,0.6);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .session {
+    flex-direction: column;
+    width: 90%;
+  }
+  .left {
+    width: 100%;
+    height: 120px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .log-in {
+    width: 100%;
+  }
+  button {
+    margin-left: 0;
+    width: 100%;
+  }
+}
